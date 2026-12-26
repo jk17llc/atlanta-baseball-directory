@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlanta Baseball Directory</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">METRO ATLANTA BASEBALL</p>
+    <h1>Find your next opportunity.</h1>
+    <p>Explore teams looking for players, coaches offering lessons, and anonymous player requests.</p>
+    <p class="notice">Listings are reviewed, not guaranteed current or complete. Confirm details with the source.</p>
+  </header>
+  <main>
+    <section class="filters" aria-label="Filter listings">
+      <label>Show
+        <select id="category">
+          <option value="all">All listings</option>
+          <option value="team">Teams seeking players</option>
+          <option value="coach">Lesson coaches</option>
+          <option value="player">Players seeking teams</option>
+        </select>
+      </label>
+      <label>Search <input id="search" type="search" placeholder="Age, area, name, or position"></label>
+      <label>Go to listing <select id="listing"><option value="">Select a listing</option></select></label>
+    </section>
+    <p id="status" role="status">Loading listings...</p>
+    <div class="layout">
+      <section aria-label="Map of teams and lesson coaches">
+        <div id="map"></div>
+        <p class="hint">Only teams and coaches with reviewed coordinates appear on the map. Locations may be approximate.</p>
+      </section>
+      <aside id="detail" aria-live="polite">
+        <h2>Listing details</h2>
+        <p>Select a listing or map marker to see details.</p>
+      </aside>
+    </div>
+    <section class="table-section">
+      <h2>Listings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Team / coach</th><th>Age</th><th>Level</th><th>Positions</th><th>Area</th><th>Posted</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>Player requests do not display player names or contact details. Original links may identify the poster.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
